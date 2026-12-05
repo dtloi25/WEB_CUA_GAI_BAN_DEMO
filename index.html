@@ -465,7 +465,8 @@
       <div class="library-heading">
         <div>
           <h2 class="library-title" id="library-title">Danh sách học liệu</h2>
-          <p class="library-subtitle">Tài liệu PDF được lưu trên thiết bị này</p>
+          <!-- GHI CHÚ: Danh sách gồm tài liệu khai báo sẵn, liên kết ngoài và tài liệu tải lên từ trình duyệt. -->
+          <p class="library-subtitle">Tài liệu có sẵn và tài liệu đã tải lên từ trình duyệt này</p>
         </div>
         <div class="toolbar">
           <span class="count" id="count-label" aria-live="polite">0 tài liệu</span>
@@ -501,7 +502,8 @@
         <p class="empty-copy" id="empty-copy">Tải lên file PDF đầu tiên để bắt đầu thư viện của bạn.</p>
       </div>
     </section>
-    <p class="footer-note">Tài liệu được lưu riêng trên trình duyệt và thiết bị này, không được tải lên máy chủ.</p>
+    <!-- GHI CHÚ: Tài liệu khai báo sẵn có thể trỏ tới file dự án hoặc Google Drive; file tải bằng biểu mẫu chỉ lưu trên trình duyệt hiện tại. -->
+    <p class="footer-note">Tài liệu khai báo sẵn mở từ website hoặc Google Drive; tài liệu tải bằng biểu mẫu được lưu riêng trên trình duyệt và thiết bị này.</p>
   </main>
 
   <script>
@@ -512,6 +514,25 @@
       var databaseVersion = 1;
       var database = null;
       var files = [];
+      // GHI CHÚ: Khai báo tài liệu có sẵn tại đây; fileUrl có thể là đường dẫn trong dự án hoặc URL Google Drive.
+      var bundledFiles = [
+        {
+          id: "VDK",
+          course: "Cấu trúc và lập trình họ vi điều khiển 8051",
+          fileName: "Cau truc va lap trinh ho VDK 8051.pdf",
+          fileUrl: "file/Cau truc va lap trinh ho VDK 8051.pdf",
+          size: 6684902,
+          bundled: true
+        },
+        // GHI CHÚ: Liên kết Google Drive cho học phần Kỹ thuật vi xử lí.
+        {
+          id: "ky-thuat-vi-xu-li",
+          course: "Kỹ thuật vi xử lí",
+          fileName: "Tài liệu Kỹ thuật vi xử lí trên Google Drive",
+          fileUrl: "https://drive.google.com/file/d/1mLoGI2P2VeNlXlwCf4-K_suKk9pMz-kD/view?usp=sharing",
+          bundled: true
+        }
+      ];
       var objectUrls = new Map();
       var form = document.getElementById("upload-form");
       var courseInput = document.getElementById("course-input");
@@ -613,7 +634,7 @@
           var fileCell = makeCell("col-file");
           var link = document.createElement("a");
           link.className = "file-link";
-          link.href = objectUrls.get(file.id);
+          link.href = file.fileUrl || objectUrls.get(file.id);
           link.target = "_blank";
           link.rel = "noopener";
           link.setAttribute("aria-label", "Mở file PDF " + file.fileName);
@@ -629,16 +650,20 @@
           fileCell.appendChild(link);
           row.appendChild(fileCell);
 
-          row.appendChild(makeCell("file-size col-size", formatSize(file.size)));
+          // GHI CHÚ: PDF có sẵn trong dự án dùng dung lượng khai báo ở bundledFiles.
+          row.appendChild(makeCell("file-size col-size", file.size ? formatSize(file.size) : "—"));
 
           var actionCell = makeCell("col-action");
-          var deleteButton = document.createElement("button");
-          deleteButton.className = "delete-button";
-          deleteButton.type = "button";
-          deleteButton.textContent = "Xóa";
-          deleteButton.setAttribute("aria-label", "Xóa " + file.fileName);
-          deleteButton.addEventListener("click", function () { removeFile(file); });
-          actionCell.appendChild(deleteButton);
+          // GHI CHÚ: File đóng gói cùng website không xóa khỏi IndexedDB; muốn gỡ hãy bỏ khỏi bundledFiles.
+          if (!file.bundled) {
+            var deleteButton = document.createElement("button");
+            deleteButton.className = "delete-button";
+            deleteButton.type = "button";
+            deleteButton.textContent = "Xóa";
+            deleteButton.setAttribute("aria-label", "Xóa " + file.fileName);
+            deleteButton.addEventListener("click", function () { removeFile(file); });
+            actionCell.appendChild(deleteButton);
+          }
           row.appendChild(actionCell);
           list.appendChild(row);
         });
@@ -726,9 +751,12 @@
           return readAllDocuments();
         })
         .then(function (savedFiles) {
-          files = savedFiles;
+          // GHI CHÚ: Gộp PDF có sẵn trong code với tài liệu người dùng đã tải lên trên trình duyệt.
+          files = savedFiles.concat(bundledFiles);
           files.forEach(function (file) {
-            objectUrls.set(file.id, URL.createObjectURL(file.blob));
+            if (!file.bundled) {
+              objectUrls.set(file.id, URL.createObjectURL(file.blob));
+            }
           });
           render();
         })
