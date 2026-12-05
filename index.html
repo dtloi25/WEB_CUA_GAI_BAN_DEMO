@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>WEB CUA GAI BAN</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #718096;
+      --line: #e8edf4;
+      --blue: #4169e1;
+      --blue-dark: #3155c5;
+      --surface: #ffffff;
+      --bg: #f5f7fb;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 0%, rgba(218, 228, 255, .6), transparent 34rem),
+        var(--bg);
+    }
+
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 13px;
+      box-shadow: 0 7px 16px rgba(65, 105, 225, .22);
+    }
+
+    .brand-icon svg { width: 21px; height: 21px; }
+
+    .top-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #38b982;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(56, 185, 130, .12);
+    }
+
+    .intro { margin-bottom: 28px; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 760;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+
+    .intro-copy {
+      max-width: 590px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .upload-card {
+      display: grid;
+      grid-template-columns: minmax(190px, 1fr) minmax(220px, 1.2fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 26px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 241, .9);
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(31, 51, 91, .045);
+    }
+
+    .field { min-width: 0; }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #45536b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .text-input, .file-picker {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #fbfcfe;
+      border: 1px solid #dfe5ef;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color .16s, box-shadow .16s;
+    }
+
+    .text-input::placeholder { color: #a0a9b8; }
+    .text-input:focus, .file-picker:focus {
+      border-color: #8ca5f4;
+      box-shadow: 0 0 0 3px rgba(65, 105, 225, .12);
+    }
+
+    .file-picker {
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .file-picker::file-selector-button {
+      margin: 0 10px 0 0;
+      padding: 5px 9px;
+      color: #415476;
+      background: #eef2fa;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 17px;
+      color: white;
+      white-space: nowrap;
+      background: var(--blue);
+      border: 0;
+      border-radius: 10px;
+      box-shadow: 0 5px 12px rgba(65, 105, 225, .18);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .16s, transform .16s;
+    }
+
+    .primary-button:hover { background: var(--blue-dark); }
+    .primary-button:active { transform: translateY(1px); }
+    .primary-button:disabled { opacity: .65; cursor: wait; }
+    .primary-button svg { width: 17px; height: 17px; }
+
+    .notice {
+      display: none;
+      margin: -10px 0 18px;
+      padding: 11px 14px;
+      color: #8e3d3d;
+      background: #fff0ef;
+      border: 1px solid #f6d4d1;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .notice.visible { display: block; }
+
+    .library-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 241, .9);
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(31, 51, 91, .045);
+    }
+
+    .library-heading {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 17px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .library-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .library-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .count {
+      color: #738099;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .search-wrap { position: relative; }
+
+    .search-wrap svg {
+      position: absolute;
+      top: 50%;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      color: #8a96aa;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 190px;
+      height: 36px;
+      padding: 0 11px 0 34px;
+      color: var(--ink);
+      background: #fbfcfe;
+      border: 1px solid #e3e8f0;
+      border-radius: 9px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .search-input:focus { border-color: #9db1f5; }
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead { background: #fafbfd; }
+
+    th {
+      height: 43px;
+      padding: 0 20px;
+      color: #8190a6;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      height: 69px;
+      padding: 10px 20px;
+      border-top: 1px solid #eff2f7;
+      font-size: 13px;
+    }
+
+    tbody tr { transition: background .15s; }
+    tbody tr:hover { background: #fbfcff; }
+    .col-number { width: 76px; }
+    .col-course { min-width: 210px; }
+    .col-file { min-width: 250px; }
+    .col-size { width: 120px; }
+    .col-action { width: 96px; text-align: right; }
+    .row-number { color: #98a3b4; font-variant-numeric: tabular-nums; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .course-name {
+      overflow: hidden;
+      max-width: 300px;
+      color: #2e3b51;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-link {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .file-link:hover { color: var(--blue-dark); text-decoration: underline; }
+    .file-link svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+    .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-tag {
+      flex: 0 0 auto;
+      padding: 4px 6px;
+      color: #d34e4e;
+      background: #fff0ef;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .file-size { color: #8995a8; font-size: 12px; }
+
+    .delete-button {
+      padding: 7px 9px;
+      color: #8a96a9;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .delete-button:hover { color: #c14343; background: #fff1f0; }
+
+    .empty-state {
+      padding: 58px 20px 62px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 13px;
+      place-items: center;
+      color: #8398da;
+      background: #f0f3ff;
+      border-radius: 16px;
+    }
+
+    .empty-icon svg { width: 24px; height: 24px; }
+    .empty-title { margin: 0; color: #48566d; font-size: 14px; font-weight: 700; }
+    .empty-copy { margin: 6px 0 0; font-size: 12px; }
+
+    .footer-note {
+      margin: 17px 2px 0;
+      color: #8b97a9;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 620px); padding-top: 24px; }
+      .topbar { margin-bottom: 38px; }
+      .upload-card { grid-template-columns: 1fr 1fr; gap: 14px; padding: 17px; }
+      .upload-card .primary-button { grid-column: 1 / -1; }
+      .library-heading { align-items: flex-start; flex-direction: column; padding: 17px; }
+      .toolbar { width: 100%; justify-content: space-between; }
+      .search-input { width: min(45vw, 220px); }
+      th, td { padding-right: 14px; padding-left: 14px; }
+    }
+
+    @media (max-width: 440px) {
+      .top-note { font-size: 11px; }
+      .upload-card { grid-template-columns: 1fr; }
+      .upload-card .primary-button { grid-column: auto; }
+      .col-size { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"></path>
+            <path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 7h8M8 10h6"></path>
+          </svg>
+        </span>
+        <span>Thư viện học liệu</span>
+      </div>
+      <div class="top-note"><span class="status-dot"></span> Không gian học tập của bạn</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Tài liệu học tập</p>
+      <h1>Tất cả học liệu,<br>gọn gàng một nơi.</h1>
+      <p class="intro-copy">Tải lên tài liệu PDF, sắp xếp theo học phần và mở lại bất cứ lúc nào ngay trên trình duyệt của bạn.</p>
+    </section>
+
+    <form class="upload-card" id="upload-form">
+      <div class="field">
+        <label for="course-input">Tên học phần</label>
+        <input class="text-input" id="course-input" name="course" type="text" maxlength="120" placeholder="Ví dụ: Cơ sở dữ liệu" required>
+      </div>
+      <div class="field">
+        <label for="file-input">Chọn tài liệu PDF</label>
+        <input class="file-picker" id="file-input" name="file" type="file" accept="application/pdf,.pdf" required>
+      </div>
+      <button class="primary-button" id="upload-button" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m-5 5 5-5 5 5"></path><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path>
+        </svg>
+        Tải tài liệu lên
+      </button>
+    </form>
+
+    <div class="notice" id="notice" role="alert"></div>
+
+    <section class="library-card" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <h2 class="library-title" id="library-title">Danh sách học liệu</h2>
+          <p class="library-subtitle">Tài liệu PDF được lưu trên thiết bị này</p>
+        </div>
+        <div class="toolbar">
+          <span class="count" id="count-label" aria-live="polite">0 tài liệu</span>
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <input class="search-input" id="search-input" type="search" placeholder="Tìm học phần..." aria-label="Tìm theo tên học phần hoặc tên file">
+          </label>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-number" scope="col">STT</th>
+              <th class="col-course" scope="col">Tên học phần</th>
+              <th class="col-file" scope="col">Đường link file</th>
+              <th class="col-size" scope="col">Dung lượng</th>
+              <th class="col-action" scope="col"><span class="visually-hidden">Thao tác</span></th>
+            </tr>
+          </thead>
+          <tbody id="file-list"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"></path><path d="M13 3v7h7M8 15h8M8 18h6"></path>
+          </svg>
+        </div>
+        <p class="empty-title" id="empty-title">Chưa có tài liệu nào</p>
+        <p class="empty-copy" id="empty-copy">Tải lên file PDF đầu tiên để bắt đầu thư viện của bạn.</p>
+      </div>
+    </section>
+    <p class="footer-note">Tài liệu được lưu riêng trên trình duyệt và thiết bị này, không được tải lên máy chủ.</p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var databaseName = "thu-vien-hoc-lieu";
+      var databaseVersion = 1;
+      var database = null;
+      var files = [];
+      var objectUrls = new Map();
+      var form = document.getElementById("upload-form");
+      var courseInput = document.getElementById("course-input");
+      var fileInput = document.getElementById("file-input");
+      var uploadButton = document.getElementById("upload-button");
+      var list = document.getElementById("file-list");
+      var emptyState = document.getElementById("empty-state");
+      var emptyTitle = document.getElementById("empty-title");
+      var emptyCopy = document.getElementById("empty-copy");
+      var countLabel = document.getElementById("count-label");
+      var searchInput = document.getElementById("search-input");
+      var notice = document.getElementById("notice");
+
+      function openDatabase() {
+        return new Promise(function (resolve, reject) {
+          var request = window.indexedDB.open(databaseName, databaseVersion);
+          request.onupgradeneeded = function () {
+            var store = request.result.createObjectStore("documents", { keyPath: "id" });
+            store.createIndex("uploadedAt", "uploadedAt");
+          };
+          request.onsuccess = function () { resolve(request.result); };
+          request.onerror = function () { reject(request.error || new Error("Không thể mở kho lưu tài liệu.")); };
+        });
+      }
+
+      function readAllDocuments() {
+        return new Promise(function (resolve, reject) {
+          var transaction = database.transaction("documents", "readonly");
+          var request = transaction.objectStore("documents").getAll();
+          request.onsuccess = function () {
+            resolve(request.result.sort(function (a, b) { return b.uploadedAt - a.uploadedAt; }));
+          };
+          request.onerror = function () { reject(request.error || new Error("Không thể đọc danh sách tài liệu.")); };
+        });
+      }
+
+      function saveDocument(documentRecord) {
+        return new Promise(function (resolve, reject) {
+          var transaction = database.transaction("documents", "readwrite");
+          transaction.objectStore("documents").put(documentRecord);
+          transaction.oncomplete = resolve;
+          transaction.onerror = function () { reject(transaction.error || new Error("Không thể lưu tài liệu.")); };
+          transaction.onabort = function () { reject(transaction.error || new Error("Lưu tài liệu đã bị hủy.")); };
+        });
+      }
+
+      function deleteDocument(id) {
+        return new Promise(function (resolve, reject) {
+          var transaction = database.transaction("documents", "readwrite");
+          transaction.objectStore("documents").delete(id);
+          transaction.oncomplete = resolve;
+          transaction.onerror = function () { reject(transaction.error || new Error("Không thể xóa tài liệu.")); };
+          transaction.onabort = function () { reject(transaction.error || new Error("Xóa tài liệu đã bị hủy.")); };
+        });
+      }
+
+      function showNotice(message) {
+        notice.textContent = message;
+        notice.classList.add("visible");
+      }
+
+      function clearNotice() {
+        notice.textContent = "";
+        notice.classList.remove("visible");
+      }
+
+      function formatSize(bytes) {
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function makeCell(className, text) {
+        var cell = document.createElement("td");
+        if (className) cell.className = className;
+        if (text !== undefined) cell.textContent = text;
+        return cell;
+      }
+
+      function render() {
+        var query = searchInput.value.trim().toLocaleLowerCase("vi");
+        var visibleFiles = files.filter(function (file) {
+          return file.course.toLocaleLowerCase("vi").includes(query) ||
+            file.fileName.toLocaleLowerCase("vi").includes(query);
+        });
+
+        list.replaceChildren();
+        visibleFiles.forEach(function (file, index) {
+          var row = document.createElement("tr");
+          row.appendChild(makeCell("row-number", String(index + 1)));
+
+          var courseCell = makeCell("col-course");
+          var courseName = document.createElement("div");
+          courseName.className = "course-name";
+          courseName.textContent = file.course;
+          courseName.title = file.course;
+          courseCell.appendChild(courseName);
+          row.appendChild(courseCell);
+
+          var fileCell = makeCell("col-file");
+          var link = document.createElement("a");
+          link.className = "file-link";
+          link.href = objectUrls.get(file.id);
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.setAttribute("aria-label", "Mở file PDF " + file.fileName);
+          var pdfTag = document.createElement("span");
+          pdfTag.className = "file-tag";
+          pdfTag.textContent = "PDF";
+          var fileName = document.createElement("span");
+          fileName.className = "file-name";
+          fileName.textContent = file.fileName;
+          fileName.title = file.fileName;
+          link.appendChild(pdfTag);
+          link.appendChild(fileName);
+          fileCell.appendChild(link);
+          row.appendChild(fileCell);
+
+          row.appendChild(makeCell("file-size col-size", formatSize(file.size)));
+
+          var actionCell = makeCell("col-action");
+          var deleteButton = document.createElement("button");
+          deleteButton.className = "delete-button";
+          deleteButton.type = "button";
+          deleteButton.textContent = "Xóa";
+          deleteButton.setAttribute("aria-label", "Xóa " + file.fileName);
+          deleteButton.addEventListener("click", function () { removeFile(file); });
+          actionCell.appendChild(deleteButton);
+          row.appendChild(actionCell);
+          list.appendChild(row);
+        });
+
+        countLabel.textContent = files.length + " tài liệu";
+        emptyState.hidden = visibleFiles.length > 0;
+        document.querySelector(".table-scroll").hidden = visibleFiles.length === 0;
+        if (files.length > 0 && visibleFiles.length === 0) {
+          emptyTitle.textContent = "Không tìm thấy tài liệu";
+          emptyCopy.textContent = "Thử tìm với tên học phần hoặc tên file khác.";
+        } else {
+          emptyTitle.textContent = "Chưa có tài liệu nào";
+          emptyCopy.textContent = "Tải lên file PDF đầu tiên để bắt đầu thư viện của bạn.";
+        }
+      }
+
+      async function removeFile(file) {
+        var confirmed = window.confirm('Bạn có chắc muốn xóa "' + file.fileName + '" khỏi thư viện?');
+        if (!confirmed) return;
+        clearNotice();
+        try {
+          await deleteDocument(file.id);
+          URL.revokeObjectURL(objectUrls.get(file.id));
+          objectUrls.delete(file.id);
+          files = files.filter(function (item) { return item.id !== file.id; });
+          render();
+        } catch (error) {
+          showNotice(error.message || "Không thể xóa tài liệu. Vui lòng thử lại.");
+        }
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        clearNotice();
+        var course = courseInput.value.trim();
+        var file = fileInput.files && fileInput.files[0];
+        if (!course) {
+          showNotice("Vui lòng nhập tên học phần.");
+          courseInput.focus();
+          return;
+        }
+        if (!file) {
+          showNotice("Vui lòng chọn một file PDF.");
+          fileInput.focus();
+          return;
+        }
+        if (!file.name.toLocaleLowerCase("vi").endsWith(".pdf") ||
+            (file.type && file.type !== "application/pdf")) {
+          showNotice("Định dạng file chưa hợp lệ. Vui lòng chọn file PDF.");
+          fileInput.focus();
+          return;
+        }
+
+        uploadButton.disabled = true;
+        try {
+          var documentRecord = {
+            id: window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() :
+              Date.now().toString(36) + Math.random().toString(36).slice(2),
+            course: course,
+            fileName: file.name,
+            size: file.size,
+            uploadedAt: Date.now(),
+            blob: file
+          };
+          await saveDocument(documentRecord);
+          files.unshift(documentRecord);
+          objectUrls.set(documentRecord.id, URL.createObjectURL(file));
+          form.reset();
+          render();
+        } catch (error) {
+          showNotice(error.name === "QuotaExceededError"
+            ? "Bộ nhớ trình duyệt đã đầy. Hãy xóa bớt tài liệu rồi thử lại."
+            : (error.message || "Không thể lưu file. Vui lòng thử lại."));
+        } finally {
+          uploadButton.disabled = false;
+        }
+      });
+
+      searchInput.addEventListener("input", render);
+
+      openDatabase()
+        .then(function (openedDatabase) {
+          database = openedDatabase;
+          database.onversionchange = function () { database.close(); };
+          return readAllDocuments();
+        })
+        .then(function (savedFiles) {
+          files = savedFiles;
+          files.forEach(function (file) {
+            objectUrls.set(file.id, URL.createObjectURL(file.blob));
+          });
+          render();
+        })
+        .catch(function (error) {
+          showNotice(error.message || "Không thể tải thư viện. Trình duyệt có thể đang chặn bộ nhớ cục bộ.");
+        });
+    }());
+  </script>
+</body>
+</html>
